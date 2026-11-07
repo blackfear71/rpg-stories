@@ -30,13 +30,9 @@ try {
 $basePath = dirname($_SERVER['SCRIPT_NAME']); // "/api"
 $uri = strtok(substr($_SERVER['REQUEST_URI'], strlen($basePath)), '?');
 
-// Paramètres CORS
+// Paramètres CORS (origines autorisées définies dans le fichier .env)
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-$allowedOrigins = [
-    'http://localhost:5173',        // Vite
-    'http://rpg-stories.dedyn.io',  // HTTP
-    'https://rpg-stories.dedyn.io', // HTTPS
-];
+$allowedOrigins = EnvironmentHelper::getAllowedOrigins();
 
 // Headers de sécurité inconditionnels
 header("X-Content-Type-Options: nosniff");
