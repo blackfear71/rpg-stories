@@ -308,22 +308,24 @@ class UsersService
             throw new \WarningException(MessageHelper::WRN_LAST_ADMIN);
         }
 
-        // Suppression logique des personnages
-        $this->getCharactersService()->deleteCharactersByUserId($userDeleteId, $userId);
+        Database::runInTransaction($this->db, function () use ($userDeleteId, $userId) {
+            // Suppression logique des personnages
+            $this->getCharactersService()->deleteCharactersByUserId($userDeleteId, $userId);
 
-        // Suppression logique des histoires
-        $this->getStoriesService()->deleteStoriesByUserId($userDeleteId, $userId);
+            // Suppression logique des histoires
+            $this->getStoriesService()->deleteStoriesByUserId($userDeleteId, $userId);
 
-        // Suppression logique des campagnes
-        $this->getCampaignsService()->deleteCampaignsByUserId($userDeleteId, $userId);
+            // Suppression logique des campagnes
+            $this->getCampaignsService()->deleteCampaignsByUserId($userDeleteId, $userId);
 
-        // Suppression logique des sagas
-        $this->getSagasService()->deleteSagasByUserId($userDeleteId, $userId);
+            // Suppression logique des sagas
+            $this->getSagasService()->deleteSagasByUserId($userDeleteId, $userId);
 
-        // Suppression logique de l'utilisateur
-        if (!$this->usersRepository->deleteUser($userDeleteId, $userId)) {
-            throw new \RuntimeException(MessageHelper::ERR_DELETION_FAILED);
-        }
+            // Suppression logique de l'utilisateur
+            if (!$this->usersRepository->deleteUser($userDeleteId, $userId)) {
+                throw new \RuntimeException(MessageHelper::ERR_DELETION_FAILED);
+            }
+        });
     }
 
     /**

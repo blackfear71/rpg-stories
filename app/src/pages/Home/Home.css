@@ -9,9 +9,8 @@
 }
 
 .home-title-container {
-    font-family:
-        'Cinzel-Regular', 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-    font-weight: bold;
+    font-family: var(--font-title);
+    font-weight: 500;
     color: var(--color-text-white);
 }
 

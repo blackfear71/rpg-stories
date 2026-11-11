@@ -27,8 +27,8 @@
 }
 
 .campaigns-list-container .campaigns-button-label {
-    font-family:
-        'Cinzel-Medium', 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    font-family: var(--font-title);
+    font-weight: 500;
     font-size: x-large;
     background-color: var(--color-transparent-bg-primary);
     color: var(--color-text-white);

@@ -227,16 +227,18 @@ class CampaignsService
             throw new \InvalidArgumentException(MessageHelper::ERR_INVALID_ID);
         }
 
-        // Suppression logique des histoires
-        $this->getStoriesService()->deleteStories($campaignId, $userId);
+        Database::runInTransaction($this->db, function () use ($campaignId, $userId) {
+            // Suppression logique des histoires
+            $this->getStoriesService()->deleteStories($campaignId, $userId);
 
-        // Suppression de l'image
-        $this->processImage($campaignId, $userId, EnumAction::DELETE->value, null);
+            // Suppression de l'image
+            $this->processImage($campaignId, $userId, EnumAction::DELETE->value, null);
 
-        // Suppression logique de la campagne
-        if (!$this->campaignsRepository->deleteCampaign($campaignId, $userId)) {
-            throw new \RuntimeException(MessageHelper::ERR_DELETION_FAILED);
-        }
+            // Suppression logique de la campagne
+            if (!$this->campaignsRepository->deleteCampaign($campaignId, $userId)) {
+                throw new \RuntimeException(MessageHelper::ERR_DELETION_FAILED);
+            }
+        });
     }
 
     /**

@@ -54,8 +54,8 @@ a {
 }
 
 .input-container .input-title {
-    font-family:
-        'Cinzel-Medium', 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    font-family: var(--font-title);
+    font-weight: 500;
     font-size: small;
     color: var(--color-text-white);
     text-transform: uppercase;
@@ -193,8 +193,8 @@ a {
 }
 
 .modal-body .modal-group-content .input-title {
-    font-family:
-        'Cinzel-Medium', 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    font-family: var(--font-title);
+    font-weight: 500;
     font-size: small;
     color: var(--color-text-secondary);
     text-transform: uppercase;

@@ -8,6 +8,8 @@ import {
     saveDraftIndexedDB
 } from '../../utils/helpers/draftHelper';
 
+import { EnumMessageType } from '../../enums';
+
 /**
  * Hook custom donnant accès aux brouillons locaux (IndexedDB) d'une campagne, avec les actions pour créer/mettre à jour, supprimer et rafraîchir
  */
@@ -29,7 +31,7 @@ export function useDrafts(campaignId) {
 
             setDrafts(result);
         } catch {
-            throw { code: 'ERR_GET_DRAFTS', type: 'error' };
+            throw { code: 'ERR_GET_DRAFTS', type: EnumMessageType.ERROR };
         } finally {
             setDraftLoading(false);
         }
@@ -49,7 +51,7 @@ export function useDrafts(campaignId) {
                 await saveDraftIndexedDB({ draftId, campaignId, storyId, text });
                 await refreshDrafts();
             } catch {
-                throw { code: 'ERR_SAVE_DRAFT', type: 'error' };
+                throw { code: 'ERR_SAVE_DRAFT', type: EnumMessageType.ERROR };
             }
         },
         [campaignId, refreshDrafts]
@@ -63,9 +65,9 @@ export function useDrafts(campaignId) {
             try {
                 await deleteDraftIndexedDB(draftId);
                 await refreshDrafts();
-                return { code: 'MSG_DELETION_SUCCESS', type: 'success' };
+                return { code: 'MSG_DELETION_SUCCESS', type: EnumMessageType.SUCCESS };
             } catch {
-                throw { code: 'ERR_DELETE_DRAFT', type: 'error' };
+                throw { code: 'ERR_DELETE_DRAFT', type: EnumMessageType.ERROR };
             }
         },
         [refreshDrafts]
@@ -78,9 +80,9 @@ export function useDrafts(campaignId) {
         try {
             await deleteDraftsIndexedDB(campaignId);
             await refreshDrafts();
-            return { code: 'MSG_DELETION_SUCCESS', type: 'success' };
+            return { code: 'MSG_DELETION_SUCCESS', type: EnumMessageType.SUCCESS };
         } catch {
-            throw { code: 'ERR_DELETION_FAILED', type: 'error' };
+            throw { code: 'ERR_DELETION_FAILED', type: EnumMessageType.ERROR };
         }
     }, [refreshDrafts]);
 
@@ -91,7 +93,7 @@ export function useDrafts(campaignId) {
         try {
             return await getDraftIndexedDB(draftId);
         } catch {
-            throw { code: 'ERR_GET_DRAFT', type: 'error' };
+            throw { code: 'ERR_GET_DRAFT', type: EnumMessageType.ERROR };
         }
     }, []);
 

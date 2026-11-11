@@ -8,8 +8,8 @@
 }
 
 .campaign-saga .campaign-saga-title {
-    font-family:
-        'Cinzel-Medium', 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    font-family: var(--font-title);
+    font-weight: 500;
     font-size: medium;
     color: var(--color-text-white);
 }
@@ -37,8 +37,8 @@
 }
 
 .campaign-saga .campaign-saga-button-label {
-    font-family:
-        'Cinzel-Medium', 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    font-family: var(--font-title);
+    font-weight: 500;
     font-size: medium;
     background-color: var(--color-transparent-bg-primary);
     color: var(--color-text-white);

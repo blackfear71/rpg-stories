@@ -43,8 +43,8 @@
 }
 
 .saga-list-panel-title {
-    font-family:
-        'Cinzel-Medium', 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    font-family: var(--font-title);
+    font-weight: 500;
     font-size: larger;
     color: var(--color-text-white);
 }

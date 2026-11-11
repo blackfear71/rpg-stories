@@ -104,14 +104,17 @@ class CharactersService
         );
 
         // Insertion
-        $characterId = $this->charactersRepository->createCharacter($character);
+        Database::runInTransaction($this->db, function () use ($character, $campaignId, $userId) {
+            // Création du personnage
+            $characterId = $this->charactersRepository->createCharacter($character);
 
-        if (!$characterId) {
-            throw new \RuntimeException(MessageHelper::ERR_CREATION_FAILED);
-        }
+            if (!$characterId) {
+                throw new \RuntimeException(MessageHelper::ERR_CREATION_FAILED);
+            }
 
-        // Mise à jour de la campagne avec le personnage
-        $this->getCampaignsService()->updateCampaignCharacter($campaignId, $characterId, $userId);
+            // Mise à jour de la campagne avec le personnage
+            $this->getCampaignsService()->updateCampaignCharacter($campaignId, $characterId, $userId);
+        });
     }
 
     /**
@@ -168,16 +171,18 @@ class CharactersService
             throw new \InvalidArgumentException(MessageHelper::ERR_INVALID_ID);
         }
 
-        // Suppression du personnage des campagnes liées
-        $this->getCampaignsService()->deleteCampaignsCharacter($characterId, $userId);
+        Database::runInTransaction($this->db, function () use ($characterId, $userId) {
+            // Suppression du personnage des campagnes liées
+            $this->getCampaignsService()->deleteCampaignsCharacter($characterId, $userId);
 
-        // Suppression de l'image
-        $this->processImage($characterId, $userId, EnumAction::DELETE->value, null);
+            // Suppression de l'image
+            $this->processImage($characterId, $userId, EnumAction::DELETE->value, null);
 
-        // Suppression logique du personnage
-        if (!$this->charactersRepository->deleteCharacter($characterId, $userId)) {
-            throw new \RuntimeException(MessageHelper::ERR_DELETION_FAILED);
-        }
+            // Suppression logique du personnage
+            if (!$this->charactersRepository->deleteCharacter($characterId, $userId)) {
+                throw new \RuntimeException(MessageHelper::ERR_DELETION_FAILED);
+            }
+        });
     }
 
     /**

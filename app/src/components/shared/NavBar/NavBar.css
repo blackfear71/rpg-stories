@@ -14,9 +14,8 @@
 }
 
 .navbar-title-container {
-    font-family:
-        'Cinzel-Regular', 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-    font-weight: bold;
+    font-family: var(--font-title);
+    font-weight: 500;
     color: var(--color-text-white);
 }
 
@@ -95,7 +94,7 @@
 
 .navbar-dropdown-item:first-child {
     border-top: none !important;
-    font-weight: bold !important;
+    font-weight: 600 !important;
     background-color: var(--color-bg-gray-light) !important;
     cursor: inherit !important;
 }

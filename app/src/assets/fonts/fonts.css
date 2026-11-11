@@ -1,43 +1,45 @@
+/* Une seule famille par police et une déclaration pour chaque épaisseur et style : le navigateur choisit le bon fichier selon font-weight / font-style */
+
 /* Cinzel */
 /* https://fonts.google.com/specimen/Cinzel */
 
 @font-face {
-    font-family: 'Cinzel-Regular';
+    font-family: 'Cinzel';
     src: url('./Cinzel/Cinzel-Regular.ttf') format('truetype');
     font-weight: 400;
     font-style: normal;
 }
 
 @font-face {
-    font-family: 'Cinzel-Medium';
+    font-family: 'Cinzel';
     src: url('./Cinzel/Cinzel-Medium.ttf') format('truetype');
     font-weight: 500;
     font-style: normal;
 }
 
 @font-face {
-    font-family: 'Cinzel-SemiBold';
+    font-family: 'Cinzel';
     src: url('./Cinzel/Cinzel-SemiBold.ttf') format('truetype');
     font-weight: 600;
     font-style: normal;
 }
 
 @font-face {
-    font-family: 'Cinzel-Bold';
+    font-family: 'Cinzel';
     src: url('./Cinzel/Cinzel-Bold.ttf') format('truetype');
     font-weight: 700;
     font-style: normal;
 }
 
 @font-face {
-    font-family: 'Cinzel-ExtraBold';
-    src: url('./Cinzel/Cinzel-Medium.ttf') format('truetype');
+    font-family: 'Cinzel';
+    src: url('./Cinzel/Cinzel-ExtraBold.ttf') format('truetype');
     font-weight: 800;
     font-style: normal;
 }
 
 @font-face {
-    font-family: 'Cinzel-Black';
+    font-family: 'Cinzel';
     src: url('./Cinzel/Cinzel-Black.ttf') format('truetype');
     font-weight: 900;
     font-style: normal;
@@ -47,71 +49,71 @@
 /* https://fonts.google.com/specimen/Zilla+Slab */
 
 @font-face {
-    font-family: 'ZillaSlab-Light';
+    font-family: 'ZillaSlab';
     src: url('./ZillaSlab/ZillaSlab-Light.ttf') format('truetype');
     font-weight: 300;
     font-style: normal;
 }
 
 @font-face {
-    font-family: 'ZillaSlab-LightItalic';
+    font-family: 'ZillaSlab';
     src: url('./ZillaSlab/ZillaSlab-LightItalic.ttf') format('truetype');
     font-weight: 300;
-    font-style: normal;
+    font-style: italic;
 }
 
 @font-face {
-    font-family: 'ZillaSlab-Regular';
+    font-family: 'ZillaSlab';
     src: url('./ZillaSlab/ZillaSlab-Regular.ttf') format('truetype');
     font-weight: 400;
     font-style: normal;
 }
 
 @font-face {
-    font-family: 'ZillaSlab-Italic';
+    font-family: 'ZillaSlab';
     src: url('./ZillaSlab/ZillaSlab-Italic.ttf') format('truetype');
     font-weight: 400;
-    font-style: normal;
+    font-style: italic;
 }
 
 @font-face {
-    font-family: 'ZillaSlab-Medium';
+    font-family: 'ZillaSlab';
     src: url('./ZillaSlab/ZillaSlab-Medium.ttf') format('truetype');
     font-weight: 500;
     font-style: normal;
 }
 
 @font-face {
-    font-family: 'ZillaSlab-MediumItalic';
+    font-family: 'ZillaSlab';
     src: url('./ZillaSlab/ZillaSlab-MediumItalic.ttf') format('truetype');
     font-weight: 500;
-    font-style: normal;
+    font-style: italic;
 }
 
 @font-face {
-    font-family: 'ZillaSlab-SemiBold';
+    font-family: 'ZillaSlab';
     src: url('./ZillaSlab/ZillaSlab-SemiBold.ttf') format('truetype');
     font-weight: 600;
     font-style: normal;
 }
 
 @font-face {
-    font-family: 'ZillaSlab-SemiBoldItalic';
+    font-family: 'ZillaSlab';
     src: url('./ZillaSlab/ZillaSlab-SemiBoldItalic.ttf') format('truetype');
     font-weight: 600;
-    font-style: normal;
+    font-style: italic;
 }
 
 @font-face {
-    font-family: 'ZillaSlab-Bold';
+    font-family: 'ZillaSlab';
     src: url('./ZillaSlab/ZillaSlab-Bold.ttf') format('truetype');
     font-weight: 700;
     font-style: normal;
 }
 
 @font-face {
-    font-family: 'ZillaSlab-BoldItalic';
+    font-family: 'ZillaSlab';
     src: url('./ZillaSlab/ZillaSlab-BoldItalic.ttf') format('truetype');
     font-weight: 700;
-    font-style: normal;
+    font-style: italic;
 }

@@ -105,13 +105,15 @@ class SagasService
             throw new \InvalidArgumentException(MessageHelper::ERR_INVALID_ID);
         }
 
-        // Suppression logique de la saga
-        if (!$this->sagasRepository->deleteSaga($sagaId, $userId)) {
-            throw new \RuntimeException(MessageHelper::ERR_DELETION_FAILED);
-        }
+        Database::runInTransaction($this->db, function () use ($sagaId, $userId) {
+            // Suppression logique de la saga
+            if (!$this->sagasRepository->deleteSaga($sagaId, $userId)) {
+                throw new \RuntimeException(MessageHelper::ERR_DELETION_FAILED);
+            }
 
-        // Suppression de la saga des campagnes liées
-        $this->getCampaignsService()->updateCampaignsSaga($sagaId, $userId);
+            // Suppression de la saga des campagnes liées
+            $this->getCampaignsService()->updateCampaignsSaga($sagaId, $userId);
+        });
     }
 
     /**
