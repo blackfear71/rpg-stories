@@ -34,17 +34,19 @@ const Footer = () => {
     };
 
     return (
-        <footer className="footer d-flex align-items-center justify-content-between">
-            <span className="footer-text mx-auto">{getCopyright()}</span>
+        <footer className="footer-container">
+            <div className="content-wrapper footer-content">
+                <span className="footer-text">{getCopyright()}</span>
 
-            <Button className="d-flex footer-language-toggle" onClick={handleToggleLanguage}>
-                <Image
-                    src={i18n.language === 'fr' ? flagFr : flagEn}
-                    alt={i18n.language === 'fr' ? t('common.french') : t('common.english')}
-                    title={i18n.language === 'fr' ? t('common.french') : t('common.english')}
-                    className="footer-language-flag"
-                />
-            </Button>
+                <Button className="d-flex footer-language-toggle" onClick={handleToggleLanguage}>
+                    <Image
+                        src={i18n.language === 'fr' ? flagFr : flagEn}
+                        alt={i18n.language === 'fr' ? t('common.french') : t('common.english')}
+                        title={i18n.language === 'fr' ? t('common.french') : t('common.english')}
+                        className="footer-language-flag"
+                    />
+                </Button>
+            </div>
         </footer>
     );
 };

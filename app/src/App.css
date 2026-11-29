@@ -18,6 +18,12 @@ a {
     line-height: 1;
 }
 
+.content-wrapper {
+    width: 100%;
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+}
+
 /* Pages */
 .page-empty {
     background-color: var(--color-bg-secondary);

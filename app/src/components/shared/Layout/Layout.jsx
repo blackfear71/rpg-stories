@@ -17,7 +17,9 @@ const Layout = () => {
 
             {/* Contenu */}
             <main className={`layout-main ${location.pathname !== '/' ? 'layout-main-with-navbar' : ''}`}>
-                <Outlet />
+                <div className="content-wrapper">
+                    <Outlet />
+                </div>
             </main>
 
             {/* Pied de page */}

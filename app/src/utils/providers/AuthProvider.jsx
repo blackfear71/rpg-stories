@@ -155,7 +155,7 @@ const AuthProvider = ({ children }) => {
     };
 
     /**
-     * Vérification requête abandonnée (par F5 trop rapide, navigation, etc.)
+     * Vérification requête abandonnée (par F5 trop rapide, navigation...)
      * @param {*} err Erreur
      * @returns Indicateur requête abandonnée
      */

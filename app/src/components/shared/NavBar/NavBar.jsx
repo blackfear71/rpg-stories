@@ -72,56 +72,58 @@ const NavBar = () => {
     };
 
     return (
-        <nav className="d-flex align-items-center jusitfy-content-between gap-3 navbar-container">
-            {/* Logo & titre */}
-            <Link to="/" className="d-flex align-items-center gap-2">
-                {/* Logo */}
-                <Image src={rpgStoriesLogo} alt="rpg-stories" title={t('common.home')} className="navbar-logo" />
+        <nav className="navbar-container">
+            <div className="d-flex align-items-center jusitfy-content-between gap-3 content-wrapper">
+                {/* Logo & titre */}
+                <Link to="/" className="d-flex align-items-center gap-2">
+                    {/* Logo */}
+                    <Image src={rpgStoriesLogo} alt="rpg-stories" title={t('common.home')} className="navbar-logo" />
 
-                {/* Titre */}
-                <div className="d-flex flex-column align-items-start navbar-title-container">
-                    <span className="navbar-title-1">{t('home.rpg')}</span>
-                    <span className="navbar-title-2">{t('home.stories')}</span>
+                    {/* Titre */}
+                    <div className="d-flex flex-column align-items-start navbar-title-container">
+                        <span className="navbar-title-1">{t('home.rpg')}</span>
+                        <span className="navbar-title-2">{t('home.stories')}</span>
+                    </div>
+                </Link>
+
+                {/* Barre de recherche */}
+                <SearchBar />
+
+                {/* Connexion / menu déroulant */}
+                <div ref={dropdownRef}>
+                    <div className="navbar-user-container" onClick={() => setShowDropdown(!showDropdown)}>
+                        <FaUserCircle className="navbar-user" />
+                        <div className="navbar-user-connected"></div>
+                    </div>
+
+                    <Dropdown show={showDropdown} align="end">
+                        {showDropdown && <div className="navbar-dropdown-triangle"></div>}
+
+                        <Dropdown.Menu className="p-0 navbar-dropdown">
+                            {/* Identifiant connecté */}
+                            <Dropdown.Item className="p-2 navbar-dropdown-item">
+                                {t('navbar.connectedMessage')}
+
+                                <Badge pill bg="success" className="fs-6 ms-1">
+                                    {auth.login}
+                                </Badge>
+                            </Dropdown.Item>
+
+                            {/* Paramètres */}
+                            <Dropdown.Item
+                                className="p-2 navbar-dropdown-item d-flex align-items-center"
+                                onClick={() => handleRedirect('settings')}
+                            >
+                                <IoSettingsOutline className="me-2" /> {t('navbar.settings')}
+                            </Dropdown.Item>
+
+                            {/* Déconnexion */}
+                            <Dropdown.Item className="p-2 navbar-dropdown-item d-flex align-items-center" onClick={handleSubmitLogout}>
+                                <IoLogOutOutline className="me-2" /> {t('navbar.disconnect')}
+                            </Dropdown.Item>
+                        </Dropdown.Menu>
+                    </Dropdown>
                 </div>
-            </Link>
-
-            {/* Barre de recherche */}
-            <SearchBar />
-
-            {/* Connexion / menu déroulant */}
-            <div ref={dropdownRef}>
-                <div className="navbar-user-container" onClick={() => setShowDropdown(!showDropdown)}>
-                    <FaUserCircle className="navbar-user" />
-                    <div className="navbar-user-connected"></div>
-                </div>
-
-                <Dropdown show={showDropdown} align="end">
-                    {showDropdown && <div className="navbar-dropdown-triangle"></div>}
-
-                    <Dropdown.Menu className="p-0 navbar-dropdown">
-                        {/* Identifiant connecté */}
-                        <Dropdown.Item className="p-2 navbar-dropdown-item">
-                            {t('navbar.connectedMessage')}
-
-                            <Badge pill bg="success" className="fs-6 ms-1">
-                                {auth.login}
-                            </Badge>
-                        </Dropdown.Item>
-
-                        {/* Paramètres */}
-                        <Dropdown.Item
-                            className="p-2 navbar-dropdown-item d-flex align-items-center"
-                            onClick={() => handleRedirect('settings')}
-                        >
-                            <IoSettingsOutline className="me-2" /> {t('navbar.settings')}
-                        </Dropdown.Item>
-
-                        {/* Déconnexion */}
-                        <Dropdown.Item className="p-2 navbar-dropdown-item d-flex align-items-center" onClick={handleSubmitLogout}>
-                            <IoLogOutOutline className="me-2" /> {t('navbar.disconnect')}
-                        </Dropdown.Item>
-                    </Dropdown.Menu>
-                </Dropdown>
             </div>
         </nav>
     );
