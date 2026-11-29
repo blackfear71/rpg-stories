@@ -73,7 +73,7 @@ const NavBar = () => {
 
     return (
         <nav className="navbar-container">
-            <div className="d-flex align-items-center jusitfy-content-between gap-3 content-wrapper">
+            <div className="d-flex align-items-center justify-content-between gap-3 content-wrapper">
                 {/* Logo & titre */}
                 <Link to="/" className="d-flex align-items-center gap-2">
                     {/* Logo */}
