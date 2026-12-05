@@ -4,6 +4,7 @@
     height: 36px;
     background-color: var(--color-bg-gray-lighter) !important;
     border: 1.5px solid var(--color-border-input) !important;
+    cursor: pointer;
     color: var(--color-bg-black) !important;
 }
 
@@ -26,4 +27,5 @@
 
 .increment-input-value.is-invalid {
     border: 1.5px solid var(--bs-danger) !important;
+    padding-right: 0.75rem;
 }

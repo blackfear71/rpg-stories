@@ -50,29 +50,6 @@ const CampaignModal = ({ sagas, formData, modalOptions, setModalOptions, onClose
     };
 
     /**
-     * Met à jour le formulaire à la saisie d'un numérique
-     * @param {*} action Action à réaliser
-     */
-    const handleChangePlayers = (action) => {
-        // Ajoute ou retire un joueur
-        switch (action) {
-            case 'add':
-                formData.setFieldValue('players', (Number.parseInt(formData.values.players) || 0) + 1);
-                break;
-            case 'remove':
-                formData.setValues((prev) => {
-                    const currentPlayers = Number.parseInt(prev.players) || 0;
-
-                    return {
-                        ...prev,
-                        players: currentPlayers <= 0 ? 0 : currentPlayers - 1
-                    };
-                });
-                break;
-        }
-    };
-
-    /**
      * Met à jour le formulaire à la saisie d'un fichier
      * @param {*} file Fichier
      * @param {*} action Action à réaliser
@@ -199,8 +176,7 @@ const CampaignModal = ({ sagas, formData, modalOptions, setModalOptions, onClose
                                     icon={<GiMeepleGroup />}
                                     name={'players'}
                                     value={formData.values.players}
-                                    onChangeDown={() => handleChangePlayers('remove')}
-                                    onChangeUp={() => handleChangePlayers('add')}
+                                    onChange={(value) => formData.setFieldValue('players', value)}
                                     error={formData.submitCount > 0 && formData.errors.players}
                                     required={true}
                                 />
