@@ -96,7 +96,7 @@ const ImportCharacterModal = ({ characters, modalOptions, setModalOptions, onSel
 
                 {/* Boutons d'action */}
                 <div className="modal-footer-actions">
-                    <Button type="button" variant="outline-text-action" onClick={() => onClose()} disabled={isSubmitting}>
+                    <Button type="button" variant="outline-text-action" onClick={onClose} disabled={isSubmitting}>
                         {t('common.close')}
                     </Button>
                 </div>

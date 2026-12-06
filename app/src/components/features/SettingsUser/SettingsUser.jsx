@@ -30,7 +30,7 @@ const SettingsUser = ({ user, onOpen, isSubmitting }) => {
                     content={<HiKey color={isSubmitting ? 'gray' : 'white'} />}
                     variant="filled-icon-action"
                     className="settings-item-button"
-                    onClick={() => onOpen()}
+                    onClick={onOpen}
                     isSubmitting={isSubmitting}
                 />
             </div>
