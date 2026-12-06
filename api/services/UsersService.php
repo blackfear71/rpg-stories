@@ -88,7 +88,7 @@ class UsersService
         }
 
         // Lecture de l'utilisateur
-        $user = $this->usersRepository->getUserFromToken($token);
+        $user = $this->usersRepository->getUserFromToken($this->hashToken($token));
 
         if (!$user) {
             throw new \RuntimeException(MessageHelper::ERR_INVALID_AUTH);
@@ -143,10 +143,10 @@ class UsersService
             throw new \RuntimeException(MessageHelper::ERR_USER_PASSWORD_INVALID);
         }
 
-        // Stockage du nouveau token de connexion
+        // Stockage du nouveau token de connexion (encrypté)
         $token = bin2hex(random_bytes(32));
 
-        if (!$this->usersRepository->updateToken($user->id, $token)) {
+        if (!$this->usersRepository->updateToken($user->id, $this->hashToken($token))) {
             throw new \RuntimeException(MessageHelper::ERR_LOGIN_FAILED);
         }
 
@@ -443,6 +443,14 @@ class UsersService
         if ($oldPassword === $newPassword || $newPassword !== $confirmPassword) {
             throw new \RuntimeException(MessageHelper::ERR_INVALID_PASSWORD_MATCH);
         }
+    }
+
+    /**
+     * Hash du token de connexion
+     */
+    private function hashToken(string $token): string
+    {
+        return hash('sha256', $token);
     }
 
     /**
